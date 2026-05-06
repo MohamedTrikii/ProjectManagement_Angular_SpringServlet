@@ -1,0 +1,48 @@
+<div class="login-page">
+  <div class="login-card">
+
+    <div class="login-header">
+      <div class="avatar">
+        <mat-icon>lock_person</mat-icon>
+      </div>
+      <h2>Connexion</h2>
+      <p class="subtitle">Bienvenue ! Veuillez vous identifier.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="login()" class="login-form">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Identifiant ou E-mail</mat-label>
+        <mat-icon matPrefix>person_outline</mat-icon>
+        <input matInput type="text" formControlName="username" autocomplete="username">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <mat-icon matPrefix>lock_outline</mat-icon>
+        <input matInput type="password" formControlName="password" autocomplete="current-password">
+      </mat-form-field>
+
+      <div *ngIf="errorMessage" class="login-error">
+        <mat-icon>error_outline</mat-icon>
+        {{ errorMessage }}
+      </div>
+
+      <button mat-flat-button color="primary" type="submit" class="login-btn"
+        [disabled]="form.invalid || isSubmitting">
+        <mat-icon *ngIf="!isSubmitting">login</mat-icon>
+        <span>{{ isSubmitting ? 'Connexion en cours...' : 'Se connecter' }}</span>
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      <p class="hint">
+        <mat-icon>info_outline</mat-icon>
+        Compte demo : <strong>admin</strong> / <strong>admin</strong>
+      </p>
+      <p class="register-link">Pas de compte ? <a routerLink="/register">S'inscrire</a></p>
+    </div>
+
+  </div>
+</div>

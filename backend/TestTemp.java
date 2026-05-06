@@ -1,0 +1,1 @@
+import org.example.tp_servlet.*; public class TestTemp { public static void main(String[] args) { String json = "{\"username\":\"admin\",\"password\":\"admin\"}"; System.out.println(JsonHelper.getField(json, "username")); } }

@@ -1,0 +1,9 @@
+{
+<<<<<<< Updated upstream
+    "java.configuration.updateBuildConfiguration": "interactive"
+=======
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "typescript.tsdk": "frontend/node_modules/typescript/lib"
+>>>>>>> Stashed changes
+}

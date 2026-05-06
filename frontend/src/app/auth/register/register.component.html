@@ -1,0 +1,72 @@
+<div class="reg-container">
+
+  <!-- Left decorative panel -->
+  <div class="reg-panel-left">
+    <div class="brand">
+      <div class="brand-icon">
+        <mat-icon>science</mat-icon>
+      </div>
+      <h1>LabManager</h1>
+      <p>Rejoignez la plateforme et gérez vos projets de laboratoire en toute simplicité.</p>
+    </div>
+    <ul class="features">
+      <li><mat-icon>group_add</mat-icon> Créez votre profil en quelques secondes</li>
+      <li><mat-icon>folder_special</mat-icon> Accédez à tous vos projets</li>
+      <li><mat-icon>notifications_active</mat-icon> Suivez vos affectations en temps réel</li>
+    </ul>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="reg-panel-right">
+    <div class="reg-card">
+      <div class="reg-header">
+        <div class="avatar">
+          <mat-icon>person_add</mat-icon>
+        </div>
+        <h2>Créer un compte</h2>
+        <p>Remplissez le formulaire pour vous inscrire.</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="register()" class="reg-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nom complet</mat-label>
+          <mat-icon matPrefix>badge</mat-icon>
+          <input matInput type="text" formControlName="name" placeholder="Ex : Jean Dupont" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>E-mail</mat-label>
+          <mat-icon matPrefix>mail_outline</mat-icon>
+          <input matInput type="email" formControlName="email" placeholder="Ex : jean@email.com" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input matInput type="password" formControlName="password" placeholder="4 caractères minimum" required>
+        </mat-form-field>
+
+        <div *ngIf="errorMessage" class="reg-error">
+          <mat-icon>error_outline</mat-icon>
+          {{ errorMessage }}
+        </div>
+
+        <div *ngIf="successMessage" class="reg-success">
+          <mat-icon>check_circle_outline</mat-icon>
+          {{ successMessage }}
+        </div>
+
+        <button mat-flat-button color="primary" type="submit" class="reg-btn"
+          [disabled]="form.invalid || isSubmitting">
+          <mat-icon *ngIf="!isSubmitting">how_to_reg</mat-icon>
+          <span>{{ isSubmitting ? 'Inscription...' : "S'inscrire" }}</span>
+        </button>
+
+        <div class="reg-footer">
+          <p class="login-link">Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>

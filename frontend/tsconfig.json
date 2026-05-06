@@ -1,0 +1,37 @@
+{
+    "compilerOptions":  {
+                            "sourceMap":  true,
+                            "strict":  true,
+                            "rootDir":  "./src",
+                            "module":  "ES2022",
+                            "forceConsistentCasingInFileNames":  true,
+                            "lib":  [
+                                        "ES2022",
+                                        "dom"
+                                    ],
+                            "moduleResolution":  "bundler",
+                            "outDir":  "./dist/out-tsc",
+                            "target":  "ES2022",
+                            "noImplicitReturns":  true,
+                            "noFallthroughCasesInSwitch":  true,
+                            "noPropertyAccessFromIndexSignature":  true,
+                            "useDefineForClassFields":  false,
+                            "importHelpers":  true,
+                            "paths":  {
+                                          "src/*":  [
+                                                        "./src/*"
+                                                    ]
+                                      },
+                            "declaration":  false,
+                            "noImplicitOverride":  true,
+                            "experimentalDecorators": true,
+                            
+                        },
+    "angularCompilerOptions":  {
+                                   "strictInputAccessModifiers":  true,
+                                   "strictInjectionParameters":  true,
+                                   "enableI18nLegacyMessageIdFormat":  false,
+                                   "strictTemplates":  true
+                               },
+    "compileOnSave":  false
+}

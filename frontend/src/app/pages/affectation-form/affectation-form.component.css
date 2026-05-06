@@ -1,0 +1,38 @@
+.w-100 {
+  width: 100%;
+}
+
+.assignment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.option-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.option-content mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #64748b;
+}
+
+/* Customizing the range picker look */
+mat-date-range-input {
+  font-weight: 500;
+}
+
+mat-hint {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+mat-error {
+  font-size: 12px;
+  font-weight: 500;
+}

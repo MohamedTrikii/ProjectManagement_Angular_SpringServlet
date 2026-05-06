@@ -1,0 +1,67 @@
+<h2 mat-dialog-title>{{ data ? 'Modifier' : 'Nouvelle' }} Affectation</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="assignmentForm" class="assignment-form">
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Employé</mat-label>
+            <mat-select formControlName="userId" required>
+                <mat-option *ngFor="let u of users" [value]="u.id">
+                    <div class="option-content">
+                        <mat-icon>person</mat-icon>
+                        <span>{{ u.name }}</span>
+                    </div>
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Projet</mat-label>
+            <mat-select formControlName="projectId" required>
+                <mat-option *ngFor="let p of projects" [value]="p.id">
+                    <div class="option-content">
+                        <mat-icon>folder</mat-icon>
+                        <span>{{ p.name }}</span>
+                    </div>
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Date de début</mat-label>
+            <input matInput [matDatepicker]="pickerStart" formControlName="start" required>
+            <mat-hint>JJ/MM/AAAA</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="pickerStart"></mat-datepicker-toggle>
+            <mat-datepicker #pickerStart>
+                <mat-datepicker-actions>
+                    <button mat-button matDatepickerCancel>Annuler</button>
+                    <button mat-raised-button color="primary" matDatepickerApply>Valider</button>
+                </mat-datepicker-actions>
+            </mat-datepicker>
+            <mat-error *ngIf="assignmentForm.get('start')?.hasError('required')">La date de début est requise</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Date de fin</mat-label>
+            <input matInput [matDatepicker]="pickerEnd" formControlName="end" required
+                [min]="assignmentForm.get('start')?.value">
+            <mat-hint>JJ/MM/AAAA</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+            <mat-datepicker #pickerEnd>
+                <mat-datepicker-actions>
+                    <button mat-button matDatepickerCancel>Annuler</button>
+                    <button mat-raised-button color="primary" matDatepickerApply>Valider</button>
+                </mat-datepicker-actions>
+            </mat-datepicker>
+            <mat-error *ngIf="assignmentForm.get('end')?.hasError('required')">La date de fin est requise</mat-error>
+            <mat-error *ngIf="assignmentForm.get('end')?.hasError('matDatepickerMin')">La date de fin doit être après la date de début</mat-error>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Annuler</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="assignmentForm.invalid">
+        <mat-icon>{{ data ? 'save' : 'add' }}</mat-icon>
+        {{ data ? 'Mettre à jour' : 'Créer' }}
+    </button>
+</mat-dialog-actions>

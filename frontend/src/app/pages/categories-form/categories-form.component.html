@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>{{ data ? 'Update' : 'Create new' }} Category</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="categoryForm">
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Category Name</mat-label>
+            <input matInput formControlName="name" type="text" required>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="categoryForm.invalid">
+        {{ data ? 'Update' : 'Create' }}
+    </button>
+</mat-dialog-actions>

@@ -1,0 +1,58 @@
+<mat-sidenav-container style="height: 100vh;">
+
+  <!-- The side nav -->
+  <mat-sidenav #drawer fixedInViewport="true" mode="side" opened="true" style="width: 250px; background-color: #ffffff; border-right: 1px solid #e5e7eb;">
+    <mat-toolbar style="display: flex; gap: 16px; background-color: #ffffff; color: #3f51b5; border-bottom: 1px solid #e5e7eb;">
+      <mat-icon style="font-size: 28px; width: 28px; height: 28px;">account_balance</mat-icon>
+      <span style="font-weight: 600; font-size: 20px;">Gestion Projects</span>
+    </mat-toolbar>
+    <mat-nav-list style="padding-top: 15px;">
+      <a mat-list-item routerLink="/dashboard" style="margin-bottom: 8px;"><mat-icon color="primary">dashboard</mat-icon><span style="margin-left: 12px; font-weight: 500; color: #374151;"> Dashboard</span> </a>
+      <a *ngIf="isAdmin()" mat-list-item routerLink="/users" style="margin-bottom: 8px;"><mat-icon color="primary">supervised_user_circle</mat-icon><span style="margin-left: 12px; font-weight: 500; color: #374151;"> Employés</span></a>
+      <a mat-list-item routerLink="/projects" style="margin-bottom: 8px;"> <mat-icon color="primary">business_center</mat-icon><span style="margin-left: 12px; font-weight: 500; color: #374151;"> Projets</span></a>
+      <a mat-list-item routerLink="/affectations" style="margin-bottom: 8px;"><mat-icon color="primary">assignment_ind</mat-icon><span style="margin-left: 12px; font-weight: 500; color: #374151;"> Affectations</span></a>
+      <a mat-list-item routerLink="/categories" style="margin-bottom: 8px;"><mat-icon color="primary">category</mat-icon><span style="margin-left: 12px; font-weight: 500; color: #374151;"> Catégories</span></a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <!-- EO: Side nav-->
+
+  <!-- Side nav content-->
+  <mat-sidenav-content style="background-color: #f3f4f6; overflow-x: hidden;">
+    <mat-toolbar color="primary" style="box-shadow: 0 2px 4px rgba(0,0,0,0.12); z-index: 10; background: linear-gradient(90deg, #6d28d9 0%, #7c3aed 100%);">
+      <div style="flex: 1; display: flex; justify-content: flex-start; align-items: center;">
+        <button type="button" aria-label="Toggle sidenav" mat-icon-button (click)="drawer.toggle()" style="color: #ffffff;">
+          <mat-icon style="color: #ffffff;">menu</mat-icon>
+        </button>
+      </div>
+
+      <div style="flex: 1;"></div>
+
+      <button [matMenuTriggerFor]="userMenu" mat-button style="border-radius: 20px; padding: 0 16px; background-color: rgba(0,0,0,0.25); color: #ffffff; border: 1px solid rgba(255,255,255,0.4);">
+        <div style="display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; color: #ffffff;">
+          <mat-icon style="color: #ffffff;">account_circle</mat-icon>
+          <span style="font-weight: 500; color: #ffffff;">{{ getCurrentRole() }}</span>
+          <mat-icon style="font-size: 20px; width: 20px; color: #ffffff;">keyboard_arrow_down</mat-icon>
+        </div>
+      </button>
+
+      <mat-menu #userMenu="matMenu" [overlapTrigger]="false">
+        <button mat-menu-item>
+          <mat-icon>account_box</mat-icon>
+          <span>Mon Profil</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()" style="color: #d32f2f;">
+          <mat-icon color="warn">exit_to_app</mat-icon>
+          <span>Déconnexion</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <div style="padding: 24px; width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box;">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+  <!-- EO: Side nav content-->
+
+</mat-sidenav-container>
